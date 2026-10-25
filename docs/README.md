@@ -1,5 +1,7 @@
 # SPI documentation
 
+**Created: 25 October 2026.**
+
 This is the navigation index for the collection-first SPI workflow. Read
 [current update status](update-status-202611.md) before using historical
 handover or review records as operational instructions.

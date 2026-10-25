@@ -1,5 +1,7 @@
 # SPI 202611 status
 
+**Created: 25 October 2026.**
+
 **Checked: 25 October 2026. Branch: `dev_SPI_2025`.** This page reports the
 observed repository state. It does not approve sources, methodology changes,
 or publication. Update it after a new collection/estimation run.

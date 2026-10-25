@@ -1,5 +1,7 @@
 # SPI pipeline architecture
 
+**Created: 25 October 2026.**
+
 The active workflow separates source acquisition from statistical estimation.
 Both graphs use `{targets}` and run from the repository root. The graphs have
 separate stores so collection tasks do not share target metadata with scoring.
