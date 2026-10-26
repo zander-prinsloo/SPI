@@ -21,13 +21,39 @@ records the mismatched collection run/report and pending approvals.
 
 | Directory | Contents |
 |---|---|
-| `spi-rep/` | Retained preview and replication outputs, comparison baselines, ODIN rehearsals, and run logs |
+| `spi-rep/` | Retained preview and replication outputs, comparison baselines, ODIN rehearsals, and run logs; see the folder guide below |
 | `spi-gate/` | Historical source-readiness review helpers and evidence |
 | `jmp-probe/` | Retained JMP download and calibration probes |
 | `oecd-probe/` | Retained OECD and other collection/scoring probes |
 | `external-logs/` | Historical SPI test logs and acceptance helpers recovered from the system temporary directory |
 | `r-session-artifacts/` | Recovered D4.1 catalogue script and response files from an R session |
 | `.scratch/` | Working sandboxes and temporary intermediate files for new runs; ignored by Git |
+
+## `spi-rep/` folder guide
+
+These are retained local run artifacts, not all release candidates. Most are
+ignored by Git and are absent from a fresh clone. The folder names are labels
+from the work that produced them; in particular, `final/` does not mean the
+final 202611 release.
+
+| Folder(s) | What they contain and how to interpret them |
+|---|---|
+| [`preview-p0p1/`](spi-rep/preview-p0p1/) | The retained preliminary 202611 review snapshot, built 24 October 2026 for reference year 2025 with provisional ODIN. This is the preview identified in the current update-status page. It is not an approved or promoted release. |
+| `preview-pre-e6/` | An earlier 202611 preview before the E6 country-matching update. |
+| `preview-e6/` | A 202611 preview after the E6 matching update. |
+| `preview-final/` | A later 202611 preview build from that sequence. “Final” here names that preview run; it is still provisional and is superseded as the retained review snapshot by `preview-p0p1/`. |
+| `preview-legacy-e6-p0p1/` | A comparison preview using the legacy E6 country-name joins, retained to measure the effect of switching to the matched country-code approach. |
+| [`final/`](spi-rep/final/) | A 2024-vintage estimation/rebuild snapshot, generated 24 October 2026. Its manifest ends at 2024; the retained stage/vintage comparison checks include failures recorded in `_replication_test_failures.txt`. It is not the 202611 final release. |
+| `baseline/`, `baseline_HEAD_8df2865/` | Retained 2024 baseline outputs used for comparisons. The latter records the historical code revision named in its folder; the repository history was later rewritten to remove the oversized IGME input, as described in the [history exclusion record](../docs/revisions/202611/git-history-file-exclusion-2026-10-25.md). |
+| `baseline_rebuild/` | A rebuilt 2024 baseline snapshot used to check that the pipeline could reproduce the retained baseline. |
+| `phase1/`, `phase2/`, `phase3/`, `phase5/`, `phase6/`, `phase7/`, `phase7b/`, `phase8/` | Intermediate 2024 replication/debug checkpoints from successive pipeline and validation changes. `phase4/` is not present. Their sandbox notes and test outputs record known validation workarounds and results; they are diagnostic history, not approved outputs. |
+| `step16/`, `step16b/`, `step19/` | Later named 2024 replication checkpoints, retained as comparison references for the replication workflow. `step16b/` is the example reference used in the reconstruction command below. |
+| `step-e6/`, `step-e6-final/` | 2024 replication checkpoints used while evaluating the E6 matching changes. “Final” means the later checkpoint in that comparison, not a published release. |
+| `rehearsal/`, `rehearsal-final/`, `rehearsal-final2/` | Retained sandbox rehearsals of a provisional-to-official ODIN transition. Their logs record simulated runs and release-diff/lock behavior; these are not evidence that official ODIN was received or approved for the live update. |
+
+Use the dated manifests, sandbox notes, logs, and test reports within a run
+folder to understand its exact inputs and outcome. Do not treat a folder name
+or a successful sandbox step as evidence of current release approval.
 
 Git tracks the two review CSVs, provisional ODIN notice, estimation manifest,
 revision and vintage-diff reports, and relocation documentation and inventory.
