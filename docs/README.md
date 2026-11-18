@@ -19,10 +19,16 @@ handover or review records as operational instructions.
   record, release lock, and comparison before final publication.
 - [202611 revision report](revisions/202611-revision-report.md): Working Group
   draft based on the retained preview, with linked quantitative evidence.
+- [202611 What's New report instructions](whats-new-report.md): Word-rendered
+  release-note workflow, pinned preview inputs, focused tests, and final-refresh
+  requirements.
 - [Source runtime audit](source-runtime-audit.md): where acquisition occurs
   now and which inputs remain manual or require World Bank network access.
 - [JMP methodology brief](jmp-safely-managed-water-brief.md): dated water
   scoring analysis and proposed methodology decisions; not a release approval.
+- [Child-mortality future improvement](child-mortality-methodology-improvements.md):
+  legacy observation counting, date selection, lag allowances, and the
+  decisions and historical-impact evidence needed before changing them.
 
 ## Developers and replication
 
