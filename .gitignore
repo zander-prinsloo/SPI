@@ -126,6 +126,7 @@
 
 #Country reports
 !/country_reports/*.docx
+!/02_programs/templates/spi-whats-new-reference.docx
 
 #######################
 # Include all the files with passwords or tokens here. All files named
