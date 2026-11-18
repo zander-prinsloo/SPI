@@ -488,6 +488,12 @@ inputs; they do not introduce additional SPI indicators.
   expected filename, and rerun collection. The checkpoint stops with a schema
   error if a different IGME download is selected.
 
+The [future methodology improvement](child-mortality-methodology-improvements.md)
+records the legacy row-counting and date rules, the recent-year lag
+allowances, and the decisions needed before changing them. These remain
+separate from the identified ten-year cutoff defect; the note does not
+record adoption of a scoring change.
+
 #### 1.5.3 Debt service (WDI)
 
 - **Source**: WDI metadata.
