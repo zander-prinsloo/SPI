@@ -149,6 +149,9 @@ passwords/
 # Compound GPID project/tool documentation is local tooling, not SPI source.
 compound-gpid.md
 
+# Nested local R environments are machine-specific.
+/renv/renv/
+
 # SPI pipeline: staging outputs are transient and must not be committed
 # The root folder is a legacy cache. Active candidates use
 # 03_output_data/.candidate/ and validated sets are promoted automatically.
