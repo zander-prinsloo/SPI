@@ -1,0 +1,370 @@
+---
+title: "2026 update of the Statistical Performance Indicators"
+subtitle: "What's new? | November 2026 release · 2025 reference year"
+author: "SPI technical team"
+date: "2026-10-29"
+date-format: "D MMMM YYYY"
+format:
+  docx:
+    reference-doc: templates/spi-whats-new-reference.docx
+    toc: false
+    number-sections: false
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  output_dir: replication/spi-rep/preview-p0p1
+  evidence_dir: replication/spi-rep/preview-p0p1
+  input_inventory: docs/revisions/202611/whats-new-inputs.json
+  source_inventory: docs/revisions/202611/whats-new-sources.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+repo_root <- here::here()
+source(file.path(repo_root, "R", "whats_new.R"))
+inputs <- whats_new_load_inputs(repo_root, params$output_dir, params$evidence_dir)
+metadata <- whats_new_validate_inventory(
+  file.path(repo_root, params$input_inventory), repo_root, inputs
+)
+if (!identical(metadata$status, "preliminary")) {
+  whats_new_abort("This draft requires an editorial status refresh for final inputs.")
+}
+revisions <- whats_new_index_summary(inputs$revision_index, 2024L)
+annual <- whats_new_annual_summary(inputs$current_index)
+trend <- whats_new_balanced_trend(inputs$current_index)
+dimensions <- whats_new_revision_dimension_summary(inputs$vintage_diff)
+overall_revision <- revisions[revisions$measure == "SPI.INDEX", ]
+overall_annual <- annual[annual$measure == "SPI.INDEX", ]
+countries_2025 <- sum(is.finite(inputs$current_index$SPI.INDEX[
+  inputs$current_index$date == 2025L
+]))
+historical_cells <- sum(dimensions$cells)
+refreshed_cells <- sum(dimensions$cells[dimensions$policy == "refresh"])
+pending_cells <- sum(dimensions$cells[dimensions$status == "pending approval"])
+fmt <- function(value, digits = 1) formatC(value, format = "f", digits = digits)
+int <- function(value) formatC(as.integer(value), format = "d", big.mark = ",")
+signed <- function(value) sprintf("%+.1f", value)
+knitr::opts_chunk$set(fig.width = 6.55, fig.height = 2.55, dpi = 300,
+                     fig.path = "SPI_what_is_new_202611_release_files/figure-docx/")
+```
+
+::: {custom-style="Status"}
+[PRELIMINARY: subject to revision] [UNPUBLISHED: DO NOT CIRCULATE]
+:::
+
+## Overview
+
+The November 2026 update extends the Statistical Performance Indicators (SPI)
+to calendar year 2025 and revises selected observations for earlier years.
+The retained preliminary estimates provide an overall score for
+`r int(countries_2025)` economies in 2025, the same coverage as in 2024.
+Revisions to the historical series are concentrated in data use and data
+sources, particularly labour-force statistics, child mortality, and census
+and survey availability.
+
+This note distinguishes **revisions to previously published estimates** from
+**changes between 2024 and 2025**. The former compare the same reference year
+across the November 2025 release and the new preview. The latter compare two
+years within the new preview. Combining these comparisons would attribute
+historical revisions to changes in statistical performance.
+
+### Main changes at a glance
+
+- **Coverage.** The preview includes 2025 observations for the five SPI pillars.
+  Overall-score coverage remains at `r int(countries_2025)` economies; a new
+  reference year does not imply a new observation from every source.
+- **Historical revisions.** Of `r int(historical_cells)` changed indicator
+  values in 2004–2024, `r int(refreshed_cells)` are in dimensions refreshed
+  under the revision policy. A further `r int(pending_cells)` changes to
+  frozen history require a decision before release.
+- **Effect on scores.** `r int(overall_revision$revised)` of
+  `r int(overall_revision$comparable)` comparable 2024 overall scores change.
+  The mean absolute revision is `r fmt(overall_revision$mean_abs_change, 2)`
+  points, although individual revisions reach
+  `r fmt(overall_revision$max_abs_change, 1)` points on the 0–100 scale.
+
+### Status of these estimates
+
+The figures in this draft use the retained 24 October 2026 preview. The
+Open Data Inventory (ODIN) inputs are provisional, and source reviews and
+historical-revision decisions remain outstanding. ODIN affects data services,
+geospatial data, Pillars 2 and 4, and the overall SPI score. Consequently, the
+results in this note should be read as preliminary, including where a
+non-ODIN source has already been updated.
+
+The SPI framework covers data use, data services, data products, data sources,
+and data infrastructure. This note focuses on changes relevant to users of
+the data; the published 2025 SPI note provides the earlier release context.
+
+{{< pagebreak >}}
+
+## 1. New data and source updates
+
+### What the 2025 observation adds
+
+The preview contains 217 economy records for 2025, of which
+`r int(countries_2025)` have an overall SPI score. The remaining records
+contain component information but no overall score. Coverage differs across
+pillars, so component averages should always be read with their economy
+counts.
+
+New-year values reflect both updated source information and the way each
+indicator is measured. Census and survey indicators, for example, use
+reference windows; their scores can change when an earlier exercise moves
+outside the window, even if no new survey has been added. Unchanged scores
+therefore do not establish that a source was newly observed or that an
+economy's statistical system was unchanged.
+
+::: {custom-style="Table Caption"}
+Table 1. Main source updates and limitations in the 2025 preview
+:::
+
+```{r}
+#| label: source-summary
+source_table <- data.frame(
+  Area = c("Data use", "Data services", "Data products", "Censuses and surveys",
+           "Civil registration", "Data infrastructure"),
+  `What is included` = c(
+    "Updated poverty comparability, UN IGME child mortality, ILOSTAT labour-force and JMP water inputs.",
+    "Dissemination-standard and NADA scores are identical to 2024; ODIN openness is provisional.",
+    "2025 UN SDG and OECD inputs update availability measures for 215 economies.",
+    "Updated catalogue and country-workbook information; reference windows also affect 2025 scores.",
+    "UN SDG inputs revise five historical values; 2025 scores equal revised 2024 scores.",
+    "Selected UN and IMF inputs are updated; some indicators are carried forward or unchanged."
+  ),
+  `User implication` = c(
+    "Source updates can revise earlier SPI values.",
+    "Do not interpret provisional or unchanged scores as a new assessment.",
+    "Use the new vintage for the full 2024–2025 comparison.",
+    "Changes capture availability within the scoring window.",
+    "Separate historical revisions from new-year change.",
+    "Review individual indicators before interpreting pillar changes."
+  ), check.names = FALSE
+)
+whats_new_table(source_table, c(1.05, 3.05, 2.45))
+```
+
+::: {custom-style="Notes"}
+Source: retained SPI revision evidence and source documentation, 24 October
+2026. ODIN also supplies geospatial information in data sources. The full
+indicator-level update record accompanies the preview.
+:::
+
+### How historical revisions are treated
+
+Historical revisions occur in data use by international organizations (D1.5),
+censuses and surveys (D4.1), and civil registration (D4.2) because the
+underlying sources on which the SPI depend can themselves be revised. These
+sources include international databases such as ILOSTAT, the Poverty and
+Inequality Platform (PIP), and UNSD’s SDG monitoring database, as well as
+census and survey catalogues. Updates to these sources can change previously
+reported observations or fill gaps in earlier years, leading to revisions
+in the corresponding SPI estimates.
+
+These three dimensions are refreshed historically to reflect source
+revisions. Other dimensions retain their published history unless a specific
+change is approved, including when new information fills a historical gap.
+This rule applies to earlier years; it does not prevent new 2025 values from
+being added to dimensions whose history is held fixed. Source reviews and
+methodology decisions remain outstanding, so final release wording must
+reflect the completed review.
+
+{{< pagebreak >}}
+
+## 2. Revisions to earlier estimates
+
+### Where the underlying data change
+
+The preview records `r int(historical_cells)` changed indicator values for
+2004–2024. Labour-force inputs account for 527 changes, child mortality for
+122, poverty comparability for 39, and safely managed water for 18.
+Census and survey inputs account for a further 362 changes, including 197
+in health surveys and 95 in business surveys. These counts refer to
+indicator–economy–year values, not numbers of economies or surveys.
+
+Of the `r int(pending_cells)` changes awaiting a frozen-history decision,
+40 fill missing ODIN-related values for Andorra in 2017–2021. The remaining
+change concerns Colombia's fully funded statistical plan indicator in 2024.
+That indicator has zero weight in the current index. Its revision still
+requires a decision, but does not directly alter the overall score.
+
+### How much do published scores change?
+
+For reference year 2024, `r int(overall_revision$revised)` overall scores
+change and `r int(overall_revision$comparable - overall_revision$revised)`
+remain unchanged. Table 2 isolates revisions by comparing the 2024 estimates
+in the two vintages. Data use and data sources account for the pillar-level
+changes in that year.
+
+::: {custom-style="Table Caption"}
+Table 2. Revisions to 2024 scores, November 2025 release versus 202611 preview
+:::
+
+```{r}
+#| label: revision-summary
+revision_table <- data.frame(
+  Measure = whats_new_measure_labels(revisions$measure),
+  Economies = as.integer(revisions$comparable),
+  Revised = as.integer(revisions$revised),
+  `Mean absolute revision` = revisions$mean_abs_change,
+  `Largest absolute revision` = revisions$max_abs_change,
+  check.names = FALSE
+)
+whats_new_table(revision_table, c(1.55, 1.0, 0.85, 1.55, 1.6), digits = 2)
+```
+
+::: {custom-style="Notes"}
+Source: SPI preview revision-index evidence. Scores and revisions are on a
+0–100 scale. Means include all comparable economies, including unchanged
+scores. Component coverage differs by pillar. Counts are for 2024 only;
+the historical indicator totals above cover 2004–2024.
+:::
+
+Rank movements are more widespread than score revisions. In 2024,
+`r int(overall_revision$rank_moved)` economies change rank, including
+economies whose own scores are unchanged. A change in rank therefore need
+not indicate a change in an economy's own underlying data. Users should
+check the score revision before interpreting a rank movement.
+
+The size of some revisions also argues against describing all historical
+changes as negligible. Figure 1 shows the largest absolute changes to 2024
+overall scores, with positive and negative revisions displayed on the
+same scale.
+
+{{< pagebreak >}}
+
+::: {custom-style="Image Caption"}
+Figure 1. Largest revisions to 2024 overall SPI scores
+:::
+
+```{r}
+#| label: country-revisions-plot
+#| fig-height: 2.55
+plot_data <- inputs$revision_index[
+  inputs$revision_index$year == 2024L &
+    inputs$revision_index$measure == "SPI.INDEX" &
+    inputs$revision_index$status == "revised", ]
+plot_data <- plot_data[order(-abs(plot_data$change), plot_data$iso3c), ]
+plot_data <- head(plot_data, 8L)
+plot_data <- plot_data[order(plot_data$change), ]
+plot_data$country <- factor(plot_data$country, levels = plot_data$country)
+plot_data$label <- signed(plot_data$change)
+ggplot2::ggplot(plot_data, ggplot2::aes(change, country)) +
+  ggplot2::geom_vline(xintercept = 0, color = "#9EAFBC", linewidth = 0.4) +
+  ggplot2::geom_segment(ggplot2::aes(x = 0, xend = change, yend = country),
+                        color = "#91B7CD", linewidth = 1.4) +
+  ggplot2::geom_point(color = "#0071A1", size = 2.5) +
+  ggplot2::geom_text(ggplot2::aes(label = label), nudge_y = 0.23,
+                     size = 2.8, family = "Arial", color = "#263746") +
+  ggplot2::scale_x_continuous(limits = c(-7, 9), breaks = seq(-6, 8, 2)) +
+  ggplot2::labs(x = "Revision in SPI score points", y = NULL,
+                caption = "Source: SPI 202611 preview and published 202511 baseline.") +
+  whats_new_theme() +
+  ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())
+```
+
+::: {custom-style="Notes"}
+Note: eight largest absolute revisions; ties are ordered by economy code.
+These are revisions to the same year across vintages, not 2024–2025 changes.
+Economy labels follow the source data.
+:::
+
+## 3. Preliminary 2025 results
+
+Within the new vintage, the unweighted mean overall score increases from
+`r fmt(overall_annual$previous_mean)` in 2024 to
+`r fmt(overall_annual$current_mean)` in 2025 across the
+`r int(overall_annual$comparable)` economies with scores in both years.
+This is an increase of `r fmt(overall_annual$change)` points. Data
+infrastructure and data products show the largest average pillar gains,
+while data sources decline slightly (Table 3). These are descriptive changes
+in the preliminary scores; official ODIN data and the outstanding reviews
+may affect the final results.
+
+::: {custom-style="Table Caption"}
+Table 3. Within-vintage changes, revised 2024 and preliminary 2025
+:::
+
+```{r}
+#| label: annual-score-summary
+annual_table <- data.frame(
+  Measure = whats_new_measure_labels(annual$measure),
+  Economies = as.integer(annual$comparable),
+  `2024` = annual$previous_mean, `2025` = annual$current_mean,
+  Change = annual$change, check.names = FALSE
+)
+whats_new_table(annual_table, c(2.35, 0.9, 1.05, 1.05, 1.2))
+```
+
+::: {custom-style="Notes"}
+Source: retained 202611 preview. Unweighted means use the same economies in
+2024 and 2025 within each measure; the samples differ across measures.
+The overall score and Pillars 2 and 4 depend on provisional ODIN inputs.
+:::
+
+{{< pagebreak >}}
+
+## 4. Interpreting the series
+
+### Longer-run gains have slowed
+
+For the `r int(trend$economies[1L])` economies with overall scores in every
+year from 2016 to 2025, the mean rises from `r fmt(trend$mean_score[1L])`
+to `r fmt(tail(trend$mean_score, 1L))`. Most of that increase occurred by 2021.
+The fixed sample in Figure 2 prevents the addition of economies to the
+database from driving the trend. Its mean differs from Table 3 because
+Table 3 uses the larger sample available in both 2024 and 2025.
+
+::: {custom-style="Image Caption"}
+Figure 2. Overall SPI trend for a fixed sample of economies, 2016–2025
+:::
+
+```{r}
+#| label: balanced-trend-plot
+#| fig-height: 2.25
+ggplot2::ggplot(trend, ggplot2::aes(year, mean_score)) +
+  ggplot2::geom_line(color = "#0071A1", linewidth = 0.85, lineend = "round") +
+  ggplot2::geom_point(color = "#0071A1", size = 2) +
+  ggplot2::scale_x_continuous(breaks = seq(2016, 2025)) +
+  ggplot2::scale_y_continuous(limits = c(55, 75), breaks = seq(55, 75, 5)) +
+  ggplot2::labs(x = NULL, y = "Mean SPI score (0–100)",
+                caption = "Source: SPI 202611 preview; fixed sample of 167 economies.") +
+  whats_new_theme() +
+  ggplot2::theme(panel.grid.major.x = ggplot2::element_blank())
+```
+
+### Implications for data users
+
+For a time-series comparison, use all years from the same vintage. Comparing
+a published 2024 score directly with a 2025 preview score would combine
+the annual change with revisions to 2024. For a revision analysis, hold
+the reference year fixed and compare the two vintages, as in Table 2.
+
+Retain the release identifier when downloading or citing the data. Review
+ODIN-dependent results when the official input is incorporated. Historical
+changes awaiting approval remain part of the preview's revision totals;
+their inclusion here does not imply approval for publication.
+
+### Further information
+
+The [SPI website](https://www.worldbank.org/en/programs/statistical-performance-indicators)
+provides the framework and access to the data. The
+[published 2025 What's New note](https://documents1.worldbank.org/curated/en/099010211242513346/pdf/IDU-2d7d8351-fb03-4e10-ae72-ace1d416225b.pdf)
+documents the previous release. The
+[SPI repository](https://github.com/worldbank/SPI)
+contains code and documentation for the data product.
+
+::: {custom-style="Notes"}
+Technical note. The underlying files span 2004–2025, while the overall-score
+series used here starts in 2016. Revisions use the pipeline's relative
+numerical tolerance of 10⁻⁹. Historical totals
+include additions to previously missing values. The 2025 data are a retained
+preview dated 24 October 2026, not an approved November release. Source
+reviews, methodology decisions, frozen-history approvals, and final ODIN
+checks must be completed before publication. Exact input hashes and the
+editorial comparison with published SPI and PIP notes are retained in the
+accompanying repository documentation.
+:::

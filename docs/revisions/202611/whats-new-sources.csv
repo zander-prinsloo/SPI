@@ -1,0 +1,8 @@
+source_id,source,status,evidence_path,notes
+D1.5,Data use by international organizations,refreshed,docs/revisions/202611-revision-report.md,"Section 3 and source comparison: PIP; UN IGME; JMP; ILOSTAT. 706 historical cells change."
+D2.1_D2.4,Dissemination standards and microdata access,unchanged in 2025,replication/spi-rep/preview-p0p1/revision_new_year_2025.csv,"GDDS: 217 values; NADA: 191 values. Both are identical to 2024 in the retained preview."
+D2.2_D4.3,ODIN openness and geospatial information,provisional,replication/spi-rep/preview-p0p1/_estimation_manifest.json,"197 economies in 2025; values equal 2024. ODIN-dependent scores remain provisional."
+D3,Data products,updated for 2025,docs/revisions/202611-revision-report.md,"Sections 5 and 6: UN SDG and OECD inputs; 215 economies; history frozen."
+D4.1,Censuses and surveys,refreshed,replication/spi-rep/preview-p0p1/revision_indicators_2025.csv,"362 historical cell changes. Catalogue and country-workbook reviews remain outstanding."
+D4.2,Civil registration,refreshed,replication/spi-rep/preview-p0p1/revision_indicators_2025.csv,"Five historical changes in three economies; 2025 values equal revised 2024."
+D5,Data infrastructure,updated or unchanged,docs/revisions/202611-revision-report.md,"Sections 5-7: selected UN and IMF inputs updated; some carried forward. Colombia D5.5 2024 is pending a frozen-history decision."

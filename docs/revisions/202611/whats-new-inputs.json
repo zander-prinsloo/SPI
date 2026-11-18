@@ -1,0 +1,73 @@
+{
+  "schema_version": "spi-whats-new-inputs-v1",
+  "report": "SPI 202611 What's New",
+  "release_id": "202611",
+  "reference_year": 2025,
+  "previous_release_id": "202511",
+  "previous_reference_year": 2024,
+  "status": "preliminary",
+  "current_label": "Retained 202611 preview (provisional ODIN)",
+  "snapshot_date": "2026-10-24",
+  "approval_status": "not approved",
+  "comparison_tolerance": 1e-9,
+  "current_output_directory": "replication/spi-rep/preview-p0p1",
+  "previous_output_directory": "01_raw_data/previous_vintages",
+  "evidence_directory": "replication/spi-rep/preview-p0p1",
+  "files": [
+    {
+      "role": "source_inventory",
+      "path": "docs/revisions/202611/whats-new-sources.csv",
+      "sha256": "75a0af7294e2a629bee28946a020c3752285e95a310eee5ee87e1bc95236edf4"
+    },
+    {
+      "role": "current_data",
+      "path": "replication/spi-rep/preview-p0p1/SPI_data.csv",
+      "sha256": "0901ce81c261a561fb22b65fa7be8028fdf1a7476613b9948f542bb2924f984f"
+    },
+    {
+      "role": "current_index",
+      "path": "replication/spi-rep/preview-p0p1/SPI_index.csv",
+      "sha256": "be3a97dacf7f012b170083eb827c42dfecef434e8d69b46d4edf942c98961754"
+    },
+    {
+      "role": "previous_data",
+      "path": "01_raw_data/previous_vintages/SPI_data_2024.csv",
+      "sha256": "f72953b1be69b49a9b8c418d91adf65702bdd999875bf216d73e873ab4dbe2eb"
+    },
+    {
+      "role": "previous_index",
+      "path": "01_raw_data/previous_vintages/SPI_index_2024.csv",
+      "sha256": "9f8798ec6e466ca050994d4dc1d1c419e3e16f679c8cdfdef5476172de8ffa4a"
+    },
+    {
+      "role": "revision_indicators",
+      "path": "replication/spi-rep/preview-p0p1/revision_indicators_2025.csv",
+      "sha256": "fe9439efa2ec7dc24a90eafc667e0e392f53142729e08fd0ab67ade5cdc5194a"
+    },
+    {
+      "role": "revision_index",
+      "path": "replication/spi-rep/preview-p0p1/revision_index_2025.csv",
+      "sha256": "28db89eecfe70f99bf000e5e38b210dfb4c98f681adc41b5fe2cfd868f8a9758"
+    },
+    {
+      "role": "revision_new_year",
+      "path": "replication/spi-rep/preview-p0p1/revision_new_year_2025.csv",
+      "sha256": "0e502959e2bbb9a3c948030deb0e977ec02d76dad0e4f44d624c407c9d87b4bc"
+    },
+    {
+      "role": "vintage_diff",
+      "path": "replication/spi-rep/preview-p0p1/vintage_diff_2025.csv",
+      "sha256": "495db7db5eebbca321bad9cf307e05da438368d437ce9b2915a4ed18557beba5"
+    },
+    {
+      "role": "estimation_manifest",
+      "path": "replication/spi-rep/preview-p0p1/_estimation_manifest.json",
+      "sha256": "da351723a2c9bcfb5f68688561a37cc1fc9ca3d5763aa5e36ee3a76a4bb8178c"
+    },
+    {
+      "role": "provisional_notice",
+      "path": "replication/spi-rep/preview-p0p1/PROVISIONAL_ODIN.md",
+      "sha256": "50bbfcf29c45edcd0d807957d1f8cc7b94fb9cdac281dc327aedde14a0c12f4d"
+    }
+  ]
+}
