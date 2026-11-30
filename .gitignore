@@ -156,11 +156,15 @@ compound-gpid.md
 # The root folder is a legacy cache. Active candidates use
 # 03_output_data/.candidate/ and validated sets are promoted automatically.
 staging/
+/01_raw_data/4.1_SOCS/collection/staging-*/
 _targets/
 
 # Repository-local working sandboxes contain copied code and raw-data symlinks.
 # Retained run outputs remain available under replication/spi-rep/.
 /replication/.scratch/
+
+# The Saudi SDG Pillar 3 audit is reproducible and its local outputs are not versioned.
+/replication/saudi-sdg-pillar3-2026-11-03/
 
 # Recovered bulk downloads, historical runs and scratch helpers stay local.
 # Version the 202611 review CSVs and their supporting evidence explicitly.
