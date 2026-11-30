@@ -1,16 +1,16 @@
 {
   "indicator": "SPI.D2.4.NADA",
   "end_date": 2025,
-  "created_at": "2026-10-24 10:15:37 UTC",
+  "created_at": "2026-11-30 23:28:08 UTC",
   "output": {
     "path": "01_raw_data/2.4_DSDS/D2.4.NADA.2025.csv",
     "role": "normalized_vintage",
-    "sha256": "04693dbf5b41f06302497b83d0268c526916b7c51f5e6c0765432f300d9b3e0a"
+    "sha256": "3ee2caef5c6b2a0c57d77fbe1d3d90e3b590103ad9bad420da4cb07b5aa1d854"
   },
   "evidence": {
     "path": "01_raw_data/2.4_DSDS/collection/D2.4.NADA.url_evidence.2025.csv",
     "role": "url_evidence",
-    "sha256": "99cb7b6651af45745563e54930e64193fb5dd36f2f17a78247a4c4b4ad2c549f"
+    "sha256": "ed8d091edcc0ecb581422c11f51a284001c40ab36473d48b6d3d3e782a393d97"
   },
   "previous": {
     "path": "01_raw_data/2.4_DSDS/D2.4.NADA.2024.csv",
@@ -19,9 +19,9 @@
   },
   "review": {
     "path": "01_raw_data/2.4_DSDS/D2.4.NADA.Manual.Review.2025.xlsx",
-    "sha256": "1a34fe49d89a12ffed010a253b04bec8079e2c9f96bee0f6969b47c973e3bff1",
-    "rows": 65,
-    "override_count": 65
+    "sha256": "71df5d7829271a3577a469afc1b840ced5eb69c5e9838a5b8cfae02ff1567fd0",
+    "rows": 66,
+    "override_count": 67
   },
   "rows": 190,
   "auto_zero": [],
@@ -116,6 +116,13 @@
       "old": "1",
       "new": "1",
       "Evidence": "Technical lead review 2026-10-21: retain NADA=1 from the 2024 vintage because the current URL check was unresolved (status 404)."
+    },
+    {
+      "iso3c": "COM",
+      "column": "NADA",
+      "old": "0",
+      "new": "1",
+      "Evidence": "INSEED NADA catalogue lists Comoros surveys and censuses, including the 2024 EHCVM, 2022 MICS, and 2025 agricultural census; accessed 2026-11-30."
     },
     {
       "iso3c": "CRI",
@@ -480,6 +487,13 @@
       "old": "1",
       "new": "1",
       "Evidence": "Technical lead review 2026-10-21: retain NADA=1 from the 2024 vintage because the current URL check was unresolved (status 404)."
+    },
+    {
+      "iso3c": "COM",
+      "column": "NADA_text",
+      "old": "http://www.inseed.km/index.php/publications/bases-de-donnees",
+      "new": "https://www.nada.inseed-comores.org/index.php/catalog/",
+      "Evidence": "INSEED NADA catalogue lists Comoros surveys and censuses, including the 2024 EHCVM, 2022 MICS, and 2025 agricultural census; accessed 2026-11-30."
     }
   ],
   "warnings": []

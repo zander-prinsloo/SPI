@@ -33,8 +33,7 @@ Could not resolve host: slmp-550-104.slc.westdc.net",2026-10-21 20:32:23 UTC,3
 COD,http://ins.mkbco.pro/Enquetes,404,FALSE,NA,2026-10-21 20:32:29 UTC,1
 COG,NA,NA,NA,NADA URL MISSING,2026-10-21 20:32:29 UTC,0
 COL,https://microdatos.dane.gov.co/index.php/catalog/central/about,200,TRUE,NA,2026-10-21 20:32:36 UTC,1
-COM,http://www.inseed.km/index.php/publications/bases-de-donnees,NA,NA,"Timeout was reached [www.inseed.km]:
-Connection timed out after 10002 milliseconds",2026-10-21 20:33:14 UTC,3
+COM,https://www.nada.inseed-comores.org/index.php/catalog/,200,TRUE,NA,2026-11-30 00:00:00 UTC,1
 CPV,NA,NA,NA,NADA URL MISSING,2026-10-21 20:33:14 UTC,0
 CRI,https://inec.cr/estadisticas-fuentes/encuestas,403,FALSE,NA,2026-10-21 20:33:19 UTC,1
 DJI,NA,NA,NA,NADA URL MISSING,2026-10-21 20:33:19 UTC,0
