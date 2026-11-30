@@ -374,10 +374,7 @@ study_df_fao <- read_csv(paste(output_dir,
   filter(
     #drop some surveys that are not relevant
     !(grepl("Good Growth Plan", title) |
-    grepl("COVID", title)),
-    #drop surveys with created date after 2023
-    created<=2023
-    
+    grepl("COVID", title))
   )
 saver("study_df_internal", 
       "ag/oth|Agricultural Survey", 
