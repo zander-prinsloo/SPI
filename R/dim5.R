@@ -202,7 +202,13 @@ score_naby <- function(params) {
   readr::read_csv(file.path(params$raw_dir, "5.2_DISM", "D5.2.2.NABY_raw_metadata.csv")) %>%
     dplyr::mutate(
       SPI.D5.2.2.NABY = dplyr::case_when(
-        NABY == "Original chained constant price data are rescaled." ~ 1,
+        stringr::str_detect(
+          stringr::str_squish(NABY),
+          stringr::regex(
+            "^Original chained constant price data are rescaled\\.?$",
+            ignore_case = TRUE
+          )
+        ) ~ 1,
         (date - as.numeric(NABY_dates)) <= 10 ~ 0.5,
         TRUE ~ 0
       ),

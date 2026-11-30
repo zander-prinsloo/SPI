@@ -3911,7 +3911,12 @@ D5.2.2.NABY <- read_csv(paste(raw_dir,
                               "5.2_DISM",
                               "D5.2.2.NABY_raw_metadata.csv", 
                               sep = "/" )) %>%
-  mutate(SPI.D5.2.2.NABY = case_when(NABY=="Original chained constant price data are rescaled." ~ 1, 
+  mutate(SPI.D5.2.2.NABY = case_when(stringr::str_detect(
+                                       stringr::str_squish(NABY),
+                                       stringr::regex(
+                                         "^Original chained constant price data are rescaled\\.?$",
+                                         ignore_case = TRUE
+                                       )) ~ 1,
                                      (date-as.numeric(NABY_dates)) <= 10 ~ 0.5, #within 10 years of reference period
                                      TRUE ~ 0),
          RAW.D5.2.2.NABY = NABY)  %>%

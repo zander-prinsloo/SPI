@@ -454,6 +454,51 @@ test_that("score_nada: fails loudly when the current vintage file is missing", {
 })
 
 # =============================================================================
+# score_naby (chained-price text normalization)
+# =============================================================================
+
+test_that("score_naby accepts chained-price text with optional punctuation", {
+  raw_dir <- tempfile("naby-")
+  dim5_dir <- file.path(raw_dir, "5.2_DISM")
+  dir.create(dim5_dir, recursive = TRUE)
+
+  metadata <- tibble::tibble(
+    iso3c = c("COL", "USA", "MEX"),
+    date = c(2025, 2025, 2024),
+    `National.accounts.base.year` = c(
+      "Original chained constant price data are rescaled",
+      "Original chained constant price data are rescaled.",
+      "2015"
+    ),
+    NABY = c(
+      "Original chained constant price data are rescaled",
+      "Original chained constant price data are rescaled.",
+      "2015"
+    ),
+    NABY_dates = c(NA_real_, NA_real_, 2015)
+  )
+  readr::write_csv(
+    metadata,
+    file.path(dim5_dir, "D5.2.2.NABY_raw_metadata.csv")
+  )
+
+  result <- score_naby(list(raw_dir = raw_dir))
+
+  expect_equal(
+    result$SPI.D5.2.2.NABY[result$iso3c == "COL" & result$date == 2025],
+    1
+  )
+  expect_equal(
+    result$SPI.D5.2.2.NABY[result$iso3c == "USA" & result$date == 2025],
+    1
+  )
+  expect_equal(
+    result$SPI.D5.2.2.NABY[result$iso3c == "MEX" & result$date == 2024],
+    0.5
+  )
+})
+
+# =============================================================================
 # score_gsbp (yes/no scoring)
 # =============================================================================
 
