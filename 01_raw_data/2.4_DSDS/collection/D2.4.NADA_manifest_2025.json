@@ -1,16 +1,16 @@
 {
   "indicator": "SPI.D2.4.NADA",
   "end_date": 2025,
-  "created_at": "2026-11-30 23:28:08 UTC",
+  "created_at": "2026-12-01 14:57:08 UTC",
   "output": {
     "path": "01_raw_data/2.4_DSDS/D2.4.NADA.2025.csv",
     "role": "normalized_vintage",
-    "sha256": "3ee2caef5c6b2a0c57d77fbe1d3d90e3b590103ad9bad420da4cb07b5aa1d854"
+    "sha256": "0a0c00a4f11249c9812b5087cd50f465bc8ac8dc4e4234c0af2bd5a0fe75e12c"
   },
   "evidence": {
     "path": "01_raw_data/2.4_DSDS/collection/D2.4.NADA.url_evidence.2025.csv",
     "role": "url_evidence",
-    "sha256": "ed8d091edcc0ecb581422c11f51a284001c40ab36473d48b6d3d3e782a393d97"
+    "sha256": "bb29e7f8a6582b5aa6a91a3046353208d3e9ddc17ea5b263e27f2e08266ec0f9"
   },
   "previous": {
     "path": "01_raw_data/2.4_DSDS/D2.4.NADA.2024.csv",
@@ -19,9 +19,9 @@
   },
   "review": {
     "path": "01_raw_data/2.4_DSDS/D2.4.NADA.Manual.Review.2025.xlsx",
-    "sha256": "71df5d7829271a3577a469afc1b840ced5eb69c5e9838a5b8cfae02ff1567fd0",
-    "rows": 66,
-    "override_count": 67
+    "sha256": "10d3e5f4f3d006874a18ef72d2e458af9e2eb922245af53ffe43592ee671a9ca",
+    "rows": 67,
+    "override_count": 69
   },
   "rows": 190,
   "auto_zero": [],
@@ -172,6 +172,13 @@
       "old": "1",
       "new": "1",
       "Evidence": "Technical lead review 2026-10-21: retain NADA=1 from the 2024 vintage because the current URL check was unresolved (status 404)."
+    },
+    {
+      "iso3c": "GIN",
+      "column": "NADA",
+      "old": "0",
+      "new": "1",
+      "Evidence": "Official INS Guinea NADA catalogue lists three Guinea studies (2018, 2021, and 2025-2026), including study metadata and access links; accessed 2026-12-01."
     },
     {
       "iso3c": "GTM",
@@ -494,6 +501,13 @@
       "old": "http://www.inseed.km/index.php/publications/bases-de-donnees",
       "new": "https://www.nada.inseed-comores.org/index.php/catalog/",
       "Evidence": "INSEED NADA catalogue lists Comoros surveys and censuses, including the 2024 EHCVM, 2022 MICS, and 2025 agricultural census; accessed 2026-11-30."
+    },
+    {
+      "iso3c": "GIN",
+      "column": "NADA_text",
+      "old": "http://www.stat-guinee.org/nada/index.php/catalog",
+      "new": "https://microdata.insguinee.org/index.php/catalog/central",
+      "Evidence": "Official INS Guinea NADA catalogue lists three Guinea studies (2018, 2021, and 2025-2026), including study metadata and access links; accessed 2026-12-01."
     }
   ],
   "warnings": []

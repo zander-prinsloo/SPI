@@ -51,7 +51,7 @@ FSM,https://microdata.pacificdata.org/index.php/catalog/FSM/about,200,TRUE,NA,20
 GAB,NA,NA,NA,NADA URL MISSING,2026-10-21 20:34:15 UTC,0
 GEO,https://www.geostat.ge/ka/modules/categories/127/monatsemta-bazebi,200,TRUE,NA,2026-10-21 20:34:22 UTC,1
 GHA,https://statsghana.gov.gh/gsspublications.php?category=MTAwMjg3Mzk3NC4zMDc=/webstats/1opr93rn57,404,FALSE,NA,2026-10-21 20:34:28 UTC,1
-GIN,http://www.stat-guinee.org/nada/index.php/catalog,404,FALSE,NA,2026-10-21 20:34:35 UTC,1
+GIN,https://microdata.insguinee.org/index.php/catalog/central,200,TRUE,NA,2026-12-01 00:00:00 UTC,1
 GMB,https://www.gbosdata.org/downloads/microdata-and-survey-documentations-77,200,TRUE,NA,2026-10-21 20:34:42 UTC,1
 GNB,https://www.stat-guinebissau.com/nada41/index.php,500,FALSE,NA,2026-10-21 20:34:51 UTC,3
 GNQ,NA,NA,NA,NADA URL MISSING,2026-10-21 20:34:51 UTC,0
