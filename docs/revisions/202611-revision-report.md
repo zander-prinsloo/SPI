@@ -306,6 +306,23 @@ are in the following evidence files:
 7. **Retired ILO Survey Catalog.** Endorse the use of its final snapshot and
    decide whether ILOSTAT's national sources catalogue alone should replace
    it in later releases.
+8. **Data Use: Debt Reporting For Countries Without Loans (Equatorial
+   Guinea request).** The debt-reporting score maps the WDI
+   `External debt Reporting status` to 1 for `Actual`, 0.67 for
+   `Preliminary`, 0.33 for `Estimate` or `Estimated`, and 0 when no status
+   is present. A missing status receives 1 only for high-income economies
+   and the explicit `WBG`/`PSE` exceptions. The implementation does not
+   use the lending category or a country loan-status field to identify a
+   broader not-applicable case. The Working Group is asked to decide whether
+   countries that are not required to report debt because they have no loans
+   should receive an explicit exemption or credit, or whether a missing WDI
+   status should remain a zero. The current 2026 WDI row for Equatorial
+   Guinea (`GNQ`) reports `Actual`, so it receives 1 under the current rule;
+   this item records the requested policy question rather than a current
+   Equatorial Guinea scoring discrepancy. Evidence: the
+   [legacy debt-scoring chunk](../../02_programs/01-SPI_data_prep.Rmd), the
+   [production debt scorer](../../R/dim1_5.R), and the
+   [2026 WDI metadata](../../01_raw_data/metadata/WDI_metadata_2026.csv).
 
 ## 8. Steps before the release is final
 

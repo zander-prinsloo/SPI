@@ -1,170 +1,28 @@
 {
   "schemaVersion": "compound-gpid-active-state-v1",
-  "updatedAt": "2026-10-25T17:11:36Z",
+  "updatedAt": "2026-12-01T19:08:00Z",
   "workflow": "/cg-work",
-  "status": "handoff",
+  "status": "blocked",
   "branch": "dev_SPI_2025",
-  "plan": ".cg-docs/plans/2026-10-23-spi-202611-source-readiness.md",
-  "executionReport": ".cg-docs/work-reports/2026-10-23-spi-202611-source-readiness.md",
-  "currentPhase": 7,
+  "plan": ".cg-docs/plans/2026-12-01-latest-wdi-raw-columns.md",
+  "executionReport": ".cg-docs/work-reports/2026-12-01-latest-wdi-raw-columns.md",
+  "currentPhase": 1,
   "evidenceStatus": [
-    {
-      "id": "V1",
-      "status": "passed",
-      "artifact": "differential 2024 replication (tests/replication); accepted exception X1"
-    },
-    {
-      "id": "V2",
-      "status": "passed",
-      "artifact": "partial rebuild check (tests/replication)"
-    },
-    {
-      "id": "V3",
-      "status": "passed",
-      "artifact": "test-collection-status.R, test-collection-attestation.R; suite 403/0; differential replication 12/12 identical"
-    },
-    {
-      "id": "V4",
-      "status": "passed",
-      "artifact": "collector tests; UN SDG and JMP parity with legacy code"
-    },
-    {
-      "id": "V5",
-      "status": "passed",
-      "artifact": "01_raw_data/1.5_DUIO/collection/jmp_calibration_2025.md (exact port, 100%)"
-    },
-    {
-      "id": "V6",
-      "status": "passed",
-      "artifact": "test-oecd-collection.R: unmodified oecd_bulk_download.R vs port on a real 226-row sample; mutation check"
-    },
-    {
-      "id": "V7",
-      "status": "passed",
-      "artifact": "live D3"
-    },
-    {
-      "id": "V8",
-      "status": "passed",
-      "artifact": "test-d5-2-collection.R (EMPL 2024 rebuild 190/190, CNIN/FINA builders), test-gsbp-collection.R (2024 regression)"
-    },
-    {
-      "id": "V9",
-      "status": "passed",
-      "artifact": "D4.1"
-    },
-    {
-      "id": "V10",
-      "status": "passed",
-      "artifact": "ODIN"
-    },
-    {
-      "id": "V11",
-      "status": "pending",
-      "artifact": "Latest marker 20261024T202211Z-932a14ce7bf7 is started; earlier report 20261024T101422Z-376f4ac13a8b has 17 blocking attestations and 1 GSBP warning. Rerun current collection after reviews; 853 candidate rows."
-    },
-    {
-      "id": "V12",
-      "status": "pending",
-      "artifact": "Retained 24 October preview-p0p1 contains reference year 2025 with provisional ODIN; 1,073 refreshed historical cells and 41 unapproved frozen cells (Andorra 40, Colombia DIFI 1). Normal estimation/promotion remains pending."
-    },
-    {
-      "id": "V13",
-      "status": "pending",
-      "artifact": "Historical all-row rehearsal-final2: 12,817 allowed cells and non-ODIN tamper blocked. Predates newer official-release controls; rerun current transition with the actual source release before finalization."
-    },
-    {
-      "id": "V14",
-      "status": "passed",
-      "artifact": "git diff -- 02_programs/ empty; OECD script SHA-256 unchanged"
-    },
-    {
-      "id": "V15",
-      "status": "passed",
-      "artifact": "Operational docs reconciled 25 October: current status, architecture, user/source/ODIN guides, wiki, artifact and Git instructions; validation recorded in the documentation review."
-    },
-    {
-      "id": "V16",
-      "status": "pending",
-      "artifact": "Current retained evidence: 1,073 attribution entries; 233 E6 preview indicator cells (66 IGME, 167 LFP), 201 corrected-index rows, 915 rank side effects, 2,697 aggregates. Historical 2024 E6 fixture has 2,349 cells; rerun current-code differential validation."
-    },
-    {
-      "id": "V17",
-      "status": "pending",
-      "artifact": "Historical full-suite result: 1,055 passed, 14 skipped, 206 warnings. Latest focused replication-runner checks passed after history rewrite. No current full-suite or live release validation is implied."
-    }
+    {"id": "V1", "status": "passed", "artifact": "focused latest-WDI tests"},
+    {"id": "V2", "status": "passed", "artifact": "date-assignment tests"},
+    {"id": "V3", "status": "passed", "artifact": "exact-value tests and real-source check"},
+    {"id": "V4", "status": "passed", "artifact": "final-join contract tests"},
+    {"id": "V5", "status": "partial", "artifact": "India fixture covered; full output comparison pending"},
+    {"id": "V6", "status": "partial", "artifact": "selector test passed; full index comparison pending"},
+    {"id": "V7", "status": "pending", "artifact": "What's New documentation"},
+    {"id": "V8", "status": "blocked", "artifact": "full suite requires missing 03_output_data/_estimation_manifest.json"}
   ],
   "unresolvedDecisions": [
-    "Review IGME observation-unit and JMP sentinel methodology findings; reconcile code implementation with explicit approvals",
-    "Technical lead: review D4.1 and ILO mapping/exclusion additions and complete source/workbook evidence",
-    "Complete reviews for 853 candidate rows, attest the reviewed bytes, and rerun collection to a matching complete unblocked report",
-    "Resolve all 41 frozen-history changes: Andorra ODIN D2.2/D4.3 2017-2021 (40 cells), Colombia DIFI 2024 (1 cell)",
-    "Run current normal estimation and validation; refresh attribution, E6/aggregate evidence, and Working Group narrative for the same exact output set",
-    "Working Group: decide FAO filter/census evidence, CNIN/FINA carry-forward, JMP approach, internal library, and retired ILO catalogue",
-    "Write the real release lock only after provisional approval; resolve the official ODIN annual-file hash restriction if unchanged historical files occur, then validate the actual final transition",
-    "Reconcile legacy availability references and tracked target metadata before final release"
+    "User direction required: provide the missing release manifest, accept the environment-dependent full-suite exception, or stop Phase 1"
   ],
   "artifactRefs": [
-    {
-      "kind": "plan",
-      "path": ".cg-docs/plans/2026-10-23-spi-202611-source-readiness.md",
-      "status": "active"
-    },
-    {
-      "kind": "execution-report",
-      "path": ".cg-docs/work-reports/2026-10-23-spi-202611-source-readiness.md",
-      "status": "active"
-    },
-    {
-      "kind": "brainstorm",
-      "path": ".cg-docs/brainstorms/2026-10-23-spi-202611-source-readiness.md",
-      "status": "decided"
-    },
-    {
-      "kind": "handover",
-      "path": ".cg-docs/work-reports/2026-10-24-spi-202611-handover.md",
-      "status": "open"
-    },
-    {
-      "kind": "report",
-      "path": "docs/revisions/202611-revision-report.md",
-      "status": "draft"
-    },
-    {
-      "kind": "evidence",
-      "path": "docs/revisions/202611/e6",
-      "status": "complete"
-    },
-    {
-      "kind": "fixture",
-      "path": "tests/fixtures/exceptions/E6_d15_country_matching.csv",
-      "status": "verified"
-    },
-    {
-      "kind": "evidence",
-      "path": "docs/revisions/202611/preview",
-      "status": "complete"
-    },
-    {
-      "kind": "rehearsal",
-      "path": "replication/spi-rep/rehearsal-final2/_rehearsal_summary.txt",
-      "status": "historical"
-    },
-    {
-      "kind": "review",
-      "path": ".cg-docs/reviews/2026-10-23-spi-202611-source-readiness-review.md",
-      "status": "open"
-    },
-    {
-      "kind": "status",
-      "path": "docs/update-status-202611.md",
-      "status": "current"
-    },
-    {
-      "kind": "documentation-review",
-      "path": ".cg-docs/reviews/2026-10-25-spi-documentation-review.md",
-      "status": "complete"
-    }
+    {"kind": "plan", "path": ".cg-docs/plans/2026-12-01-latest-wdi-raw-columns.md", "status": "active"},
+    {"kind": "execution-report", "path": ".cg-docs/work-reports/2026-12-01-latest-wdi-raw-columns.md", "status": "blocked"}
   ],
-  "nextCommand": "Review docs/update-status-202611.md; resume Phase 7 with current collection/report reconciliation, reviewer workbooks, methodology and 41-cell history decisions, then normal estimation and release validation"
+  "nextCommand": "/cg-work phase1"
 }
