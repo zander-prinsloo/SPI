@@ -26,6 +26,7 @@ source(file.path(here::here("R"), "dim1_5.R"))
 source(file.path(here::here("R"), "dim2.R"))
 source(file.path(here::here("R"), "collect_dim4_1.R"))
 source(file.path(here::here("R"), "dim4.R"))
+source(file.path(here::here("R"), "cpiby_imf.R"))
 source(file.path(here::here("R"), "dim5.R"))
 source(file.path(here::here("R"), "index.R"))
 
@@ -538,9 +539,12 @@ test_that("score_cpiby: current IMF workbook updates only the latest year", {
   params <- test_params(end_date = 2025)
   params$imf_file <- "2026.10_Compiled Data for World Bank - Sep 2026 - Final.xlsx"
   grid <- tibble::tibble(
-    iso3c = c("AFG", "AFG", "USA", "USA"),
-    country = c("Afghanistan", "Afghanistan", "United States", "United States"),
-    date = c(2024, 2025, 2024, 2025)
+    iso3c = c("AFG", "AFG", "USA", "USA", "KAZ"),
+    country = c(
+      "Afghanistan", "Afghanistan", "United States", "United States",
+      "Kazakhstan"
+    ),
+    date = c(2024, 2025, 2024, 2025, 2025)
   )
 
   result <- score_cpiby(params, grid)
@@ -556,6 +560,12 @@ test_that("score_cpiby: current IMF workbook updates only the latest year", {
   expect_true(all(c(2024, 2025) %in% unique(result$date)))
   expect_lte(max(result$date), 2025)
   expect_equal(observed, previous)
+
+  kazakhstan <- result %>%
+    dplyr::filter(iso3c == "KAZ", date == 2025) %>%
+    dplyr::select(RAW.D5.2.4.CPIBY.IMF, SPI.D5.2.4.CPIBY)
+  expect_equal(kazakhstan$RAW.D5.2.4.CPIBY.IMF, "2023")
+  expect_equal(kazakhstan$SPI.D5.2.4.CPIBY, 0.5)
 })
 
 # =============================================================================

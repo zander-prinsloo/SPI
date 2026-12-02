@@ -343,7 +343,8 @@ score_cpiby <- function(params, grid) {
       .cols = dplyr::matches("^As[.]of[.]")
     ) %>%
     dplyr::mutate(IMF_code = as.numeric(IMF_code)) %>%
-    dplyr::left_join(imf_codes, by = "IMF_code")
+    dplyr::left_join(imf_codes, by = "IMF_code") %>%
+    dplyr::mutate(IMF_code = cpiby_imf_normalize_code(IMF_code))
 
   # CPI reference period
   D5.2.4.CPI.REF <- readxl::read_excel(
@@ -353,10 +354,12 @@ score_cpiby <- function(params, grid) {
   ) %>%
     tibble::as_tibble(.name_repair = "universal") %>%
     dplyr::rename(
+      IMF_code = code,
       IMF_country = Country,
       Common.Reference.Period = `...3`
     ) %>%
-    dplyr::left_join(D5.2.4.COICOP.WGT, by = "IMF_country")
+    dplyr::mutate(IMF_code = cpiby_imf_normalize_code(IMF_code)) %>%
+    cpiby_imf_join_sources(D5.2.4.COICOP.WGT)
 
   # Calculate annual chain linking / base year
   D5.2.4.CPIBY.IMF.RAW <- D5.2.4.CPI.REF %>%
@@ -395,7 +398,8 @@ score_cpiby <- function(params, grid) {
     tibble::as_tibble(.name_repair = "universal") %>%
     dplyr::rename(IMF_code = Code, IMF_country = Country) %>%
     dplyr::mutate(IMF_code = as.numeric(IMF_code)) %>%
-    dplyr::left_join(imf_codes, by = "IMF_code")
+    dplyr::left_join(imf_codes, by = "IMF_code") %>%
+    dplyr::mutate(IMF_code = cpiby_imf_normalize_code(IMF_code))
 
   D5.2.4.CPI.REF.2024 <- readxl::read_excel(
     path = file.path(params$raw_dir, "5.2_DISM", params$imf_file_2024),
@@ -403,8 +407,9 @@ score_cpiby <- function(params, grid) {
     skip = 1
   ) %>%
     tibble::as_tibble(.name_repair = "universal") %>%
-    dplyr::rename(IMF_country = Country) %>%
-    dplyr::left_join(D5.2.4.COICOP.WGT.2024, by = "IMF_country")
+    dplyr::rename(IMF_code = Code, IMF_country = Country) %>%
+    dplyr::mutate(IMF_code = cpiby_imf_normalize_code(IMF_code)) %>%
+    cpiby_imf_join_sources(D5.2.4.COICOP.WGT.2024)
 
   D5.2.4.CPIBY.IMF.RAW.2024 <- D5.2.4.CPI.REF.2024 %>%
     dplyr::filter(!is.na(iso3c)) %>%

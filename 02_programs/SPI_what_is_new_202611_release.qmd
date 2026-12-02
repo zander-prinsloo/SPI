@@ -153,6 +153,32 @@ Source: retained SPI revision evidence and source documentation, 24 October
 indicator-level update record accompanies the preview.
 :::
 
+### IMF CPIBY country-code reconciliation
+
+The D5.2.4 CPIBY processing now joins the IMF COICOP weights and CPI
+reference-period sheets using the IMF country code rather than the displayed
+country name. This prevents a valid country from being dropped when IMF uses
+different labels across sheets, such as “Kazakhstan, Rep. of” and
+“Kazakhstan, Republic of”. The current IMF workbook contains about 50 such
+code/name discrepancies, including Kazakhstan; 49 have an SPI country-code
+mapping. One additional name-only match, for British Virgin Islands, is
+surfaced for review because it has no IMF code in the reference sheet. The
+score effect depends on the corrected reference period: the corrected values
+span the CPIBY scores 0, 0.5, and 1. In the confirmed Kazakhstan case, the
+2025 score changes from 0 to 0.5. The change does not alter CPIBY thresholds
+or the treatment of historical SPI years.
+
+### Latest WDI metadata reference fields
+
+The SPI data export now includes five additive `RAW.*.WDI_LATEST` fields that
+show the latest WDI metadata values for the five indicators affected by the
+WDI vintage lag: D1.5 debt reporting status, D2.1 data dissemination standard,
+D4.2.3 vital-registration completeness, D5.2.1 System of National Accounts,
+and D5.2.2 national accounts base year. These fields are populated only on
+the latest SPI row (2025 in this release), preserve source values as text, and
+are informational only. They do not change existing raw fields, scores, or
+index calculations.
+
 ### How historical revisions are treated
 
 Historical revisions occur in data use by international organizations (D1.5),

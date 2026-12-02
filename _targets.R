@@ -210,6 +210,21 @@ pipeline_targets <- function() {
     format = "rds"
   )
 
+  latest_wdi_file <- tar_target(
+    name = "latest_wdi_file",
+    command = latest_wdi_metadata_path(params),
+    format = "file"
+  )
+
+  latest_wdi_raw <- tar_target(
+    name = "latest_wdi_raw",
+    command = {
+      collection_gate
+      read_latest_wdi_raw(params, latest_wdi_file)
+    },
+    format = "rds"
+  )
+
   # --- Dimension 1.5: Data use by international organizations ----------------
   # (from the "3.1", "aki_3.3", "3.15_debt", "safely_managed_scored", "lfp",
   # and "aki_combine" chunks of 01-SPI_data_prep.Rmd). The ILO area-name
@@ -354,7 +369,7 @@ pipeline_targets <- function() {
     command = {
       output_prepare
       dims <- list(dim1_5, dim2, dim3, dim4, dim5)
-      append_spi(dims, params, country_grid)
+      append_spi(dims, params, country_grid, latest_wdi_raw)
     },
     format = "rds"
   )
@@ -595,6 +610,8 @@ pipeline_targets <- function() {
     output_prepare,
     iso_codes,
     country_grid,
+    latest_wdi_file,
+    latest_wdi_raw,
     ilo_area_names_files,
     dim1_5,
     odin_files,

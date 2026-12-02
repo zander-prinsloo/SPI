@@ -106,9 +106,10 @@ get_population <- function(params) {
 #' @param dims  A list of dimension tibbles (dim1_5, dim2, dim3, dim4, dim5).
 #' @param params List of pipeline parameters.
 #' @param grid   The country x year grid.
+#' @param latest_wdi_raw Latest WDI raw fields for the current SPI row.
 #' @return The final SPI data frame (SPI + RAW columns + metadata + population).
 #' @export
-append_spi <- function(dims, params, grid) {
+append_spi <- function(dims, params, grid, latest_wdi_raw) {
   # --- Combine all dimensions ------------------------------------------------
   spi_df <- grid
   for (dim in dims) {
@@ -165,7 +166,7 @@ append_spi <- function(dims, params, grid) {
     )) %>%
     dplyr::ungroup()
 
-  spi_df_final
+  append_latest_wdi_raw(spi_df_final, latest_wdi_raw)
 }
 
 # =============================================================================
