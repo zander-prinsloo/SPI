@@ -531,6 +531,46 @@ test_that("score_gsbp: yes scores 1, no scores 0", {
   expect_equal(result$SPI.D5.2.10.GSBP[result$iso3c == "USA" & result$date == 2016], 0)
 })
 
+test_that("score_gsbp: 2022 fills 2021 only when the 2021 file is absent", {
+  raw_dir <- withr::local_tempdir()
+  dim5_dir <- file.path(raw_dir, "5.2_DISM")
+  dir.create(dim5_dir)
+  params <- list(raw_dir = raw_dir, end_date = 2022)
+
+  writeLines(
+    c("iso3c,date,GSBP", "AFG,2016,No"),
+    file.path(dim5_dir, "D5.2.10.GSBP.csv")
+  )
+  writeLines(
+    c("iso3c,date,GSBP", "AFG,2022,Yes"),
+    file.path(dim5_dir, "D5.2.10.GSBP.2022.csv")
+  )
+
+  without_2021 <- score_gsbp(params)
+  expect_equal(
+    without_2021[without_2021$date >= 2021, ],
+    tibble::tibble(
+      iso3c = c("AFG", "AFG"), date = c(2021, 2022),
+      RAW.D5.2.10.GSBP = c("Yes", "Yes"), SPI.D5.2.10.GSBP = c(1, 1)
+    )
+  )
+
+  writeLines(
+    c("iso3c,date,GSBP", "AFG,2021,No"),
+    file.path(dim5_dir, "D5.2.10.GSBP.2021.csv")
+  )
+
+  with_2021 <- score_gsbp(params)
+  expect_equal(anyDuplicated(with_2021[c("iso3c", "date")]), 0L)
+  expect_equal(
+    with_2021[with_2021$date >= 2021, ],
+    tibble::tibble(
+      iso3c = c("AFG", "AFG"), date = c(2021, 2022),
+      RAW.D5.2.10.GSBP = c("No", "Yes"), SPI.D5.2.10.GSBP = c(0, 1)
+    )
+  )
+})
+
 # =============================================================================
 # Current-vintage IMF year scoping
 # =============================================================================
