@@ -68,29 +68,28 @@ read_imf_codes <- function(params) {
 #' per-year update CSVs (D5.2.*.<YEAR>.csv). The per-year files' own date
 #' columns are overwritten with the file's year, matching the original Rmd.
 #'
-#' Historical quirk preserved from the original Rmd: the 2022 file is used
-#' for BOTH 2021 and 2022 (there is no D5.2.*.2021.csv). When a new vintage
-#' is added, the technical lead saves the new year's file as
-#' D5.2.*.<end_date>.csv and the loop picks it up automatically.
+#' If the 2021 file is absent, use the 2022 file for both years, matching
+#' the original Rmd fallback. When a new vintage is added, the technical
+#' lead saves the new year's file as D5.2.*.<end_date>.csv and the loop
+#' picks it up automatically.
 #'
 #' @param params List of pipeline parameters.
 #' @param stem   Character: the file stem (e.g. "D5.2.6.EMPL").
 #' @return A list with two elements:
 #'   - base: the base CSV (has its own date column)
 #'   - yearly: a LIST of per-year tibbles, each with the date column set
-#'     (the 2022 file appears twice: date = 2021 and date = 2022)
+#'     (the 2022 file supplies 2021 only if the 2021 file is absent)
 #' @noRd
 .read_base_plus_yearly <- function(params, stem) {
   end_date <- params$end_date
   dim5_dir <- file.path(params$raw_dir, "5.2_DISM")
+  file_2021 <- file.path(dim5_dir, sprintf("%s.2021.csv", stem))
 
   # Base file (covers the earliest years, has its own date column).
   base <- readr::read_csv(file.path(dim5_dir, sprintf("%s.csv", stem)))
 
   # Per-year files. The per-year files' own date columns are overwritten
-  # with the file's year (matching the original Rmd). The 2021-from-2022
-  # quirk is preserved: when the 2022 file exists, it is bound twice
-  # (date = 2021 and date = 2022).
+  # with the file's year (matching the original Rmd).
   yearly <- list()
   for (y in 2020:end_date) {
     file_path <- file.path(dim5_dir, sprintf("%s.%d.csv", stem, y))
@@ -110,8 +109,7 @@ read_imf_codes <- function(params) {
     }
     file_y <- readr::read_csv(file_path)
     yearly[[length(yearly) + 1]] <- file_y %>% dplyr::mutate(date = y)
-    # Historical quirk: the 2022 file also provides the 2021 values.
-    if (y == 2022) {
+    if (y == 2022 && !file.exists(file_2021)) {
       yearly[[length(yearly) + 1]] <- file_y %>% dplyr::mutate(date = 2021)
     }
   }
